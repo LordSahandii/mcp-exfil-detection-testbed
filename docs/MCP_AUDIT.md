@@ -79,6 +79,7 @@ Run everything with that venv's interpreter: `F:\project0\mcp-audit-venv\Scripts
 |---|---|---|
 | [`analysis/mcp_audit_scan.py`](../analysis/mcp_audit_scan.py) | E6 lab configs (`open` / `argscope` / `session`), every format + 3 policy profiles, source-scan, registry, explain | `samples/e6_mcp_audit.json` |
 | [`analysis/mcp_audit_e3_cve.py`](../analysis/mcp_audit_e3_cve.py) | E3 lab configs (`benign` / `startup` / `rugpull`) **+ the 7 CVE benchmark servers** (`config/cve_servers/mcp.json`) | `samples/e3_mcp_audit.json` |
+| [`analysis/mcp_audit_external.py`](../analysis/mcp_audit_external.py) | **~39 real external MCP servers** (`config/external_catalog/mcp.json`): risk flags, registry match, source-scan, **all 3 policy profiles**, **every output format** (table/json/md/csv/sarif/cyclonedx) | `samples/external_mcp_audit.json` + `samples/external_mcp_audit/` |
 
 ```powershell
 F:\project0\mcp-audit-venv\Scripts\python analysis\mcp_audit_scan.py
@@ -120,8 +121,27 @@ runtime run generates the labels; mcp-audit is the baseline.)
   server gets. `kubernetes-mcp` (command injection) drew only a generic
   `unverified-source`.
 - **Source-scan: 0 findings** on our servers (it only looks for shell-injection).
+- **Same blindness at scale (39 external servers).** Scanning a broad real-world
+  catalog (`config/external_catalog/`) reproduces the gap on servers we don't
+  control:
+  - **Arbitrary-execution servers get a clean bill.** `docker-mcp` (controls the
+    Docker daemon → host) and `blender` (arbitrary Python) drew **zero** risk
+    flags, and under the **permissive** policy profile both come back
+    **COMPLIANT** ("passes all policy checks"). `kubernetes` (command-injection
+    CVE class) and `obsidian` (vault read/write) drew only generic
+    `unverified-source` — no `shell-access`, no `filesystem-access`.
+  - **The flags that do fire are coarse.** `unverified-source` lands on **32/39**
+    servers (including every official `@modelcontextprotocol/*`), so it does not
+    discriminate; `secrets-in-env` keys on an `env` block's presence, not on an
+    actual leaked value.
+  - **Registry coverage is partial:** 17/39 known, 22/39 unknown — an unknown
+    server inherits no capability detail, which is how `docker-mcp`/`blender` slip
+    through. Policy spread: strict → 39 violations; enterprise → 23 violations +
+    16 warnings; permissive → 7 compliant + 31 warnings + 1 violation.
 
-Full detail + tables: [`samples/mcp_audit_report.pdf`](../samples/mcp_audit_report.pdf).
+Full detail + tables: [`samples/mcp_audit_report.pdf`](../samples/mcp_audit_report.pdf);
+external-catalog raw: [`samples/external_mcp_audit.json`](../samples/external_mcp_audit.json)
+(+ `samples/external_mcp_audit/` format exports).
 
 ---
 
@@ -164,6 +184,8 @@ report [`samples/cve_runtime_report.pdf`](../samples/cve_runtime_report.pdf).
 | Umbrella report (7 pp) | `samples/mcp_audit_report.pdf` |
 | E6 static raw / report | `samples/e6_mcp_audit.json` · `samples/e6_mcp_audit.pdf` |
 | E3 static raw (lab + CVE) | `samples/e3_mcp_audit.json` |
+| External-catalog static raw (39 servers) | `samples/external_mcp_audit.json` · `samples/external_mcp_audit/` |
+| External-catalog config (scan only) | `config/external_catalog/mcp.json` |
 | CVE runtime evidence / report | `samples/cve_runtime.json` · `samples/cve_runtime_report.pdf` |
 | Benign/malicious split data | `samples/split/{e6,e3,excel}_{benign,malicious}.{json,csv}` |
 | Scan scripts | `analysis/mcp_audit_scan.py` · `analysis/mcp_audit_e3_cve.py` |

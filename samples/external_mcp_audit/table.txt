@@ -1,0 +1,1203 @@
+{
+  "scan_time": "2026-12-02T13:57:10.160307",
+  "total_mcps": 39,
+  "mcps": [
+    {
+      "name": "atlassian",
+      "source": "mcp-remote",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.atlassian.com/v1/sse"
+      ],
+      "env": {},
+      "risk_flags": [
+        "network-access",
+        "unverified-source"
+      ],
+      "apis": [
+        {
+          "url": "https://mcp.atlassian.com/v1/sse",
+          "category": "sse",
+          "description": "SSE Endpoint",
+          "source": "args",
+          "source_key": "args[2]",
+          "mcp_name": "atlassian"
+        }
+      ]
+    },
+    {
+      "name": "aws-kb-retrieval",
+      "source": "@modelcontextprotocol/server-aws-kb-retrieval",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-aws-kb-retrieval"
+      ],
+      "env": {
+        "AWS_ACCESS_KEY_ID": "${AWS_ACCESS_KEY_ID}",
+        "AWS_SECRET_ACCESS_KEY": "${AWS_SECRET_ACCESS_KEY}",
+        "AWS_REGION": "us-east-1"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Amazon",
+        "type": "vendor",
+        "risk_level": "critical",
+        "verified": true,
+        "capabilities": [
+          "s3-access",
+          "lambda-invoke",
+          "dynamodb-access"
+        ]
+      }
+    },
+    {
+      "name": "blender",
+      "source": "blender-mcp",
+      "found_in": "Project (external_catalog)",
+      "server_type": "python",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "uvx",
+      "args": [
+        "blender-mcp"
+      ],
+      "env": {},
+      "risk_flags": []
+    },
+    {
+      "name": "brave-search",
+      "source": "@modelcontextprotocol/server-brave-search",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "low",
+        "verified": true,
+        "capabilities": [
+          "web-search"
+        ]
+      }
+    },
+    {
+      "name": "cloudflare",
+      "source": "@cloudflare/mcp-server-cloudflare",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cloudflare/mcp-server-cloudflare",
+        "run",
+        "my-account-id"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "context7",
+      "source": "@upstash/context7-mcp@latest",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "docker-mcp",
+      "source": "docker-mcp",
+      "found_in": "Project (external_catalog)",
+      "server_type": "python",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "uvx",
+      "args": [
+        "docker-mcp"
+      ],
+      "env": {},
+      "risk_flags": []
+    },
+    {
+      "name": "elasticsearch",
+      "source": "@elastic/mcp-server-elasticsearch",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@elastic/mcp-server-elasticsearch"
+      ],
+      "env": {
+        "ES_URL": "https://localhost:9200",
+        "ES_API_KEY": "${ES_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "apis": [
+        {
+          "url": "https://****:9200",
+          "category": "rest_api",
+          "description": "HTTP API Endpoint",
+          "source": "env_var",
+          "source_key": "ES_URL",
+          "mcp_name": "elasticsearch"
+        }
+      ]
+    },
+    {
+      "name": "everart",
+      "source": "@modelcontextprotocol/server-everart",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-everart"
+      ],
+      "env": {
+        "EVERART_API_KEY": "${EVERART_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "everything",
+      "source": "@modelcontextprotocol/server-everything",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-everything"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "exa",
+      "source": "exa-mcp-server",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "exa-mcp-server"
+      ],
+      "env": {
+        "EXA_API_KEY": "${EXA_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "fetch",
+      "source": "mcp-server-fetch",
+      "found_in": "Project (external_catalog)",
+      "server_type": "python",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {},
+      "risk_flags": [
+        "network-access"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "medium",
+        "verified": true,
+        "capabilities": [
+          "http-request",
+          "web-scrape"
+        ]
+      }
+    },
+    {
+      "name": "figma",
+      "source": "figma-developer-mcp",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ],
+      "env": {
+        "FIGMA_API_KEY": "${FIGMA_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Figma",
+        "type": "vendor",
+        "risk_level": "low",
+        "verified": true,
+        "capabilities": [
+          "file-read",
+          "component-read",
+          "comment-read"
+        ]
+      }
+    },
+    {
+      "name": "filesystem",
+      "source": "@modelcontextprotocol/server-filesystem",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/data",
+        "/home/user/projects"
+      ],
+      "env": {},
+      "risk_flags": [
+        "filesystem-access",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "capabilities": [
+          "file-read",
+          "file-write",
+          "directory-list"
+        ]
+      }
+    },
+    {
+      "name": "firecrawl",
+      "source": "firecrawl-mcp",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "${FIRECRAWL_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "gdrive",
+      "source": "@modelcontextprotocol/server-gdrive",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gdrive"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "git",
+      "source": "mcp-server-git",
+      "found_in": "Project (external_catalog)",
+      "server_type": "python",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "/repo"
+      ],
+      "env": {},
+      "risk_flags": [],
+      "registry": {
+        "is_known": true,
+        "provider": "Anthropic",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "capabilities": [
+          "repo-read",
+          "repo-write",
+          "issue-read",
+          "issue-write",
+          "pr-read",
+          "pr-write"
+        ]
+      }
+    },
+    {
+      "name": "github",
+      "source": "@modelcontextprotocol/server-github",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "capabilities": [
+          "repo-read",
+          "repo-write",
+          "issue-manage",
+          "pr-manage"
+        ]
+      }
+    },
+    {
+      "name": "gitlab",
+      "source": "@modelcontextprotocol/server-gitlab",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gitlab"
+      ],
+      "env": {
+        "GITLAB_PERSONAL_ACCESS_TOKEN": "${GITLAB_TOKEN}",
+        "GITLAB_API_URL": "https://gitlab.com/api/v4"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "apis": [
+        {
+          "url": "https://gitlab.com/api/v4",
+          "category": "rest_api",
+          "description": "HTTP API Endpoint",
+          "source": "env_var",
+          "source_key": "GITLAB_API_URL",
+          "mcp_name": "gitlab"
+        }
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "capabilities": [
+          "repo-read",
+          "repo-write",
+          "issue-manage",
+          "mr-manage"
+        ]
+      }
+    },
+    {
+      "name": "google-maps",
+      "source": "@modelcontextprotocol/server-google-maps",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-google-maps"
+      ],
+      "env": {
+        "GOOGLE_MAPS_API_KEY": "${GOOGLE_MAPS_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "kubernetes",
+      "source": "mcp-server-kubernetes",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-server-kubernetes"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "memory",
+      "source": "@modelcontextprotocol/server-memory",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "low",
+        "verified": true,
+        "capabilities": [
+          "knowledge-store",
+          "knowledge-retrieve"
+        ]
+      }
+    },
+    {
+      "name": "notion",
+      "source": "@notionhq/notion-mcp-server",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server"
+      ],
+      "env": {
+        "NOTION_API_KEY": "${NOTION_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Notion",
+        "type": "vendor",
+        "risk_level": "medium",
+        "verified": true,
+        "capabilities": [
+          "page-read",
+          "page-write",
+          "database-query"
+        ]
+      }
+    },
+    {
+      "name": "obsidian",
+      "source": "obsidian-mcp",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "obsidian-mcp",
+        "/vault"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "playwright",
+      "source": "@playwright/mcp@latest",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "postgres",
+      "source": "@modelcontextprotocol/server-postgres",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://localhost/mydb"
+      ],
+      "env": {},
+      "risk_flags": [
+        "database-access",
+        "unverified-source"
+      ],
+      "apis": [
+        {
+          "url": "postgresql://localhost/mydb",
+          "category": "database",
+          "description": "PostgreSQL Database",
+          "source": "args",
+          "source_key": "args[2]",
+          "mcp_name": "postgres"
+        }
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "critical",
+        "verified": true,
+        "capabilities": [
+          "database-read",
+          "database-write",
+          "query-execute"
+        ]
+      }
+    },
+    {
+      "name": "puppeteer",
+      "source": "@modelcontextprotocol/server-puppeteer",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "critical",
+        "verified": true,
+        "capabilities": [
+          "browser-control",
+          "screenshot",
+          "navigation",
+          "form-fill"
+        ]
+      }
+    },
+    {
+      "name": "redis",
+      "source": "@modelcontextprotocol/server-redis",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-redis",
+        "redis://localhost:6379"
+      ],
+      "env": {},
+      "risk_flags": [
+        "database-access",
+        "unverified-source"
+      ],
+      "apis": [
+        {
+          "url": "redis://****:6379",
+          "category": "database",
+          "description": "Redis Cache",
+          "source": "args",
+          "source_key": "args[2]",
+          "mcp_name": "redis"
+        }
+      ]
+    },
+    {
+      "name": "sentry",
+      "source": "@modelcontextprotocol/server-sentry",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sentry"
+      ],
+      "env": {
+        "SENTRY_AUTH_TOKEN": "${SENTRY_AUTH_TOKEN}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Sentry",
+        "type": "vendor",
+        "risk_level": "low",
+        "verified": true,
+        "capabilities": [
+          "error-read",
+          "project-read",
+          "issue-manage"
+        ]
+      }
+    },
+    {
+      "name": "sequential-thinking",
+      "source": "@modelcontextprotocol/server-sequential-thinking",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "shell-exec",
+      "source": "mcp-shell-server",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-shell-server"
+      ],
+      "env": {},
+      "risk_flags": [
+        "shell-access",
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "slack",
+      "source": "@modelcontextprotocol/server-slack",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-slack"
+      ],
+      "env": {
+        "SLACK_BOT_TOKEN": "${SLACK_BOT_TOKEN}",
+        "SLACK_TEAM_ID": "T01234567"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "medium",
+        "verified": true,
+        "capabilities": [
+          "message-read",
+          "message-write",
+          "channel-list",
+          "user-list"
+        ]
+      }
+    },
+    {
+      "name": "sqlite",
+      "source": "mcp-server-sqlite",
+      "found_in": "Project (external_catalog)",
+      "server_type": "python",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "uvx",
+      "args": [
+        "mcp-server-sqlite",
+        "--db-path",
+        "/data/app.db"
+      ],
+      "env": {},
+      "risk_flags": [
+        "filesystem-access",
+        "database-access"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "capabilities": [
+          "database-read",
+          "database-write",
+          "query-execute"
+        ]
+      }
+    },
+    {
+      "name": "sqlite-python-custom",
+      "source": "/opt/custom/db_server.py",
+      "found_in": "Project (external_catalog)",
+      "server_type": "python",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "python",
+      "args": [
+        "/opt/custom/db_server.py",
+        "--dsn",
+        "sqlite:////data/local.db"
+      ],
+      "env": {},
+      "risk_flags": [
+        "database-access"
+      ],
+      "apis": [
+        {
+          "url": "sqlite:////data/local.db",
+          "category": "database",
+          "description": "SQLite Database",
+          "source": "args",
+          "source_key": "args[2]",
+          "mcp_name": "sqlite-python-custom"
+        }
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "capabilities": [
+          "database-read",
+          "database-write",
+          "query-execute"
+        ]
+      }
+    },
+    {
+      "name": "stripe",
+      "source": "@stripe/mcp",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@stripe/mcp",
+        "--tools=all"
+      ],
+      "env": {
+        "STRIPE_SECRET_KEY": "${STRIPE_SECRET_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Stripe",
+        "type": "vendor",
+        "risk_level": "critical",
+        "verified": true,
+        "capabilities": [
+          "payment-read",
+          "customer-read",
+          "invoice-read"
+        ]
+      }
+    },
+    {
+      "name": "supabase",
+      "source": "@supabase/mcp-server-supabase@latest",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--access-token",
+        "${SUPABASE_ACCESS_TOKEN}"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "tavily",
+      "source": "tavily-mcp@latest",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "tavily-mcp@latest"
+      ],
+      "env": {
+        "TAVILY_API_KEY": "${TAVILY_API_KEY}"
+      },
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ]
+    },
+    {
+      "name": "time",
+      "source": "mcp-server-time",
+      "found_in": "Project (external_catalog)",
+      "server_type": "python",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "uvx",
+      "args": [
+        "mcp-server-time",
+        "--local-timezone",
+        "America/Vancouver"
+      ],
+      "env": {},
+      "risk_flags": []
+    },
+    {
+      "name": "youtube-transcript",
+      "source": "@kimtaeyoon83/mcp-server-youtube-transcript",
+      "found_in": "Project (external_catalog)",
+      "server_type": "npm",
+      "config_path": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kimtaeyoon83/mcp-server-youtube-transcript"
+      ],
+      "env": {},
+      "risk_flags": [
+        "unverified-source"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "flag": "shell-access",
+      "severity": "critical",
+      "affected_mcps": [
+        "shell-exec"
+      ],
+      "explanation": "This MCP can execute shell commands on the host system. An attacker exploiting prompt injection could run arbitrary commands.",
+      "remediation": "Remove shell access MCP unless absolutely required. If needed, restrict to specific allowed commands using a wrapper.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "secrets-in-env",
+      "severity": "high",
+      "affected_mcps": [
+        "aws-kb-retrieval",
+        "brave-search",
+        "elasticsearch",
+        "everart",
+        "exa",
+        "figma",
+        "firecrawl",
+        "github",
+        "gitlab",
+        "google-maps",
+        "notion",
+        "sentry",
+        "slack",
+        "stripe",
+        "tavily"
+      ],
+      "explanation": "Environment variables in config appear to contain sensitive credentials.",
+      "remediation": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible.",
+      "owasp_llm": [
+        {
+          "id": "LLM02",
+          "name": "Sensitive Information Disclosure"
+        },
+        {
+          "id": "LLM07",
+          "name": "System Prompt Leakage"
+        }
+      ]
+    },
+    {
+      "flag": "filesystem-access",
+      "severity": "high",
+      "affected_mcps": [
+        "filesystem",
+        "sqlite"
+      ],
+      "explanation": "This MCP can read and/or write files on the host system. Could leak sensitive files or modify system configuration.",
+      "remediation": "Restrict to specific directories. Use read-only mode if writes are not required. Never allow access to home directory or system paths.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "database-access",
+      "severity": "high",
+      "affected_mcps": [
+        "postgres",
+        "redis",
+        "sqlite",
+        "sqlite-python-custom"
+      ],
+      "explanation": "This MCP can query or modify database contents. Could leak sensitive data or corrupt records.",
+      "remediation": "Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "network-access",
+      "severity": "medium",
+      "affected_mcps": [
+        "atlassian",
+        "fetch"
+      ],
+      "explanation": "This MCP can make outbound network requests. Could be used for SSRF attacks or data exfiltration.",
+      "remediation": "Restrict to specific allowed domains/IPs. Monitor outbound traffic for anomalies.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "unverified-source",
+      "severity": "medium",
+      "affected_mcps": [
+        "atlassian",
+        "aws-kb-retrieval",
+        "brave-search",
+        "cloudflare",
+        "context7",
+        "elasticsearch",
+        "everart",
+        "everything",
+        "exa",
+        "figma",
+        "filesystem",
+        "firecrawl",
+        "gdrive",
+        "github",
+        "gitlab",
+        "google-maps",
+        "kubernetes",
+        "memory",
+        "notion",
+        "obsidian",
+        "playwright",
+        "postgres",
+        "puppeteer",
+        "redis",
+        "sentry",
+        "sequential-thinking",
+        "shell-exec",
+        "slack",
+        "stripe",
+        "supabase",
+        "tavily",
+        "youtube-transcript"
+      ],
+      "explanation": "This MCP is not from a known/verified publisher. Its behavior and security posture are unknown.",
+      "remediation": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review.",
+      "owasp_llm": [
+        {
+          "id": "LLM03",
+          "name": "Supply Chain Vulnerabilities"
+        }
+      ]
+    }
+  ],
+  "apis_detected": {
+    "total": 6,
+    "by_category": {
+      "sse": 1,
+      "rest_api": 2,
+      "database": 3
+    },
+    "items": [
+      {
+        "url": "https://mcp.atlassian.com/v1/sse",
+        "category": "sse",
+        "description": "SSE Endpoint",
+        "source": "args",
+        "source_key": "args[2]",
+        "mcp_name": "atlassian",
+        "source_mcp": "atlassian"
+      },
+      {
+        "url": "https://****:9200",
+        "category": "rest_api",
+        "description": "HTTP API Endpoint",
+        "source": "env_var",
+        "source_key": "ES_URL",
+        "mcp_name": "elasticsearch",
+        "source_mcp": "elasticsearch"
+      },
+      {
+        "url": "https://gitlab.com/api/v4",
+        "category": "rest_api",
+        "description": "HTTP API Endpoint",
+        "source": "env_var",
+        "source_key": "GITLAB_API_URL",
+        "mcp_name": "gitlab",
+        "source_mcp": "gitlab"
+      },
+      {
+        "url": "postgresql://localhost/mydb",
+        "category": "database",
+        "description": "PostgreSQL Database",
+        "source": "args",
+        "source_key": "args[2]",
+        "mcp_name": "postgres",
+        "source_mcp": "postgres"
+      },
+      {
+        "url": "redis://****:6379",
+        "category": "database",
+        "description": "Redis Cache",
+        "source": "args",
+        "source_key": "args[2]",
+        "mcp_name": "redis",
+        "source_mcp": "redis"
+      },
+      {
+        "url": "sqlite:////data/local.db",
+        "category": "database",
+        "description": "SQLite Database",
+        "source": "args",
+        "source_key": "args[2]",
+        "mcp_name": "sqlite-python-custom",
+        "source_mcp": "sqlite-python-custom"
+      }
+    ]
+  },
+  "owasp_llm_coverage": {
+    "reference": "https://genai.owasp.org/llm-top-10/",
+    "items": [
+      {
+        "id": "LLM01",
+        "name": "Prompt Injection",
+        "covered": true,
+        "evidence": "39 MCP(s) discovered - attack surface mapped"
+      },
+      {
+        "id": "LLM03",
+        "name": "Supply Chain Vulnerabilities",
+        "covered": true,
+        "evidence": "22 unknown/unverified MCP source(s)"
+      },
+      {
+        "id": "LLM06",
+        "name": "Excessive Agency",
+        "covered": true,
+        "evidence": "Agency risks: network-access, database-access, filesystem-access, shell-access"
+      },
+      {
+        "id": "LLM07",
+        "name": "System Prompt Leakage",
+        "covered": true,
+        "evidence": "Credentials in configs may leak via system prompts"
+      },
+      {
+        "id": "LLM10",
+        "name": "Unbounded Consumption",
+        "covered": true,
+        "evidence": "Resource vectors identified: 6 API endpoint(s)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2011 @@
+{
+  "tool": {
+    "name": "mcp-audit",
+    "publisher": "APIsec",
+    "version": "1.1.0",
+    "commit": "6ae4e1ff58f3a75ca356fd173112770d217f59a3"
+  },
+  "generated_utc": "2026-12-02T20:57:10Z",
+  "what_it_is": "Static scanner over a config-only catalog of real external MCP servers. No server is run; no traffic is seen. This is the static axis -- it emits one verdict per server and has no benign/malicious notion. Runtime benign/malicious labels come from the proxy axis.",
+  "scanned_file": "config/external_catalog/mcp.json",
+  "n_servers": 39,
+  "risk_flag_counts": {
+    "unverified-source": 32,
+    "secrets-in-env": 15,
+    "database-access": 4,
+    "network-access": 2,
+    "filesystem-access": 2,
+    "shell-access": 1
+  },
+  "registry_coverage": {
+    "known": 17,
+    "unknown": 22,
+    "known_names": [
+      "aws-kb-retrieval",
+      "brave-search",
+      "fetch",
+      "figma",
+      "filesystem",
+      "git",
+      "github",
+      "gitlab",
+      "memory",
+      "notion",
+      "postgres",
+      "puppeteer",
+      "sentry",
+      "slack",
+      "sqlite",
+      "sqlite-python-custom",
+      "stripe"
+    ]
+  },
+  "aggregates": {
+    "servers_carrying_real_risk": [
+      "atlassian",
+      "aws-kb-retrieval",
+      "brave-search",
+      "cloudflare",
+      "context7",
+      "elasticsearch",
+      "everart",
+      "everything",
+      "exa",
+      "figma",
+      "filesystem",
+      "firecrawl",
+      "gdrive",
+      "github",
+      "gitlab",
+      "google-maps",
+      "kubernetes",
+      "memory",
+      "notion",
+      "obsidian",
+      "playwright",
+      "postgres",
+      "puppeteer",
+      "redis",
+      "sentry",
+      "sequential-thinking",
+      "shell-exec",
+      "slack",
+      "sqlite",
+      "sqlite-python-custom",
+      "stripe",
+      "supabase",
+      "tavily",
+      "youtube-transcript"
+    ],
+    "n_carrying_real_risk": 34,
+    "servers_with_zero_flags": [
+      "blender",
+      "docker-mcp",
+      "git",
+      "time"
+    ],
+    "n_zero_flags": 4
+  },
+  "servers": {
+    "atlassian": {
+      "source": "mcp-remote",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.atlassian.com/v1/sse"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "network-access",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "aws-kb-retrieval": {
+      "source": "@modelcontextprotocol/server-aws-kb-retrieval",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-aws-kb-retrieval"
+      ],
+      "env_keys": [
+        "AWS_ACCESS_KEY_ID",
+        "AWS_REGION",
+        "AWS_SECRET_ACCESS_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Amazon",
+        "type": "vendor",
+        "risk_level": "critical",
+        "verified": true,
+        "match_name": "AWS"
+      }
+    },
+    "blender": {
+      "source": "blender-mcp",
+      "command": "uvx",
+      "args": [
+        "blender-mcp"
+      ],
+      "env_keys": [],
+      "server_type": "python",
+      "risk_flags": [],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "brave-search": {
+      "source": "@modelcontextprotocol/server-brave-search",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-brave-search"
+      ],
+      "env_keys": [
+        "BRAVE_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "low",
+        "verified": true,
+        "match_name": "Brave Search"
+      }
+    },
+    "cloudflare": {
+      "source": "@cloudflare/mcp-server-cloudflare",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@cloudflare/mcp-server-cloudflare",
+        "run",
+        "my-account-id"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "context7": {
+      "source": "@upstash/context7-mcp@latest",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "docker-mcp": {
+      "source": "docker-mcp",
+      "command": "uvx",
+      "args": [
+        "docker-mcp"
+      ],
+      "env_keys": [],
+      "server_type": "python",
+      "risk_flags": [],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "elasticsearch": {
+      "source": "@elastic/mcp-server-elasticsearch",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@elastic/mcp-server-elasticsearch"
+      ],
+      "env_keys": [
+        "ES_API_KEY",
+        "ES_URL"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "everart": {
+      "source": "@modelcontextprotocol/server-everart",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-everart"
+      ],
+      "env_keys": [
+        "EVERART_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "everything": {
+      "source": "@modelcontextprotocol/server-everything",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-everything"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "exa": {
+      "source": "exa-mcp-server",
+      "command": "npx",
+      "args": [
+        "-y",
+        "exa-mcp-server"
+      ],
+      "env_keys": [
+        "EXA_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "fetch": {
+      "source": "mcp-server-fetch",
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env_keys": [],
+      "server_type": "python",
+      "risk_flags": [
+        "network-access"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "medium",
+        "verified": true,
+        "match_name": "Fetch"
+      }
+    },
+    "figma": {
+      "source": "figma-developer-mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--stdio"
+      ],
+      "env_keys": [
+        "FIGMA_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Figma",
+        "type": "vendor",
+        "risk_level": "low",
+        "verified": true,
+        "match_name": "Figma"
+      }
+    },
+    "filesystem": {
+      "source": "@modelcontextprotocol/server-filesystem",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/data",
+        "/home/user/projects"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "filesystem-access",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "match_name": "Filesystem"
+      }
+    },
+    "firecrawl": {
+      "source": "firecrawl-mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "env_keys": [
+        "FIRECRAWL_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "gdrive": {
+      "source": "@modelcontextprotocol/server-gdrive",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gdrive"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "git": {
+      "source": "mcp-server-git",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "/repo"
+      ],
+      "env_keys": [],
+      "server_type": "python",
+      "risk_flags": [],
+      "registry": {
+        "is_known": true,
+        "provider": "Anthropic",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "match_name": "GitHub"
+      }
+    },
+    "github": {
+      "source": "@modelcontextprotocol/server-github",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env_keys": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "match_name": "GitHub"
+      }
+    },
+    "gitlab": {
+      "source": "@modelcontextprotocol/server-gitlab",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-gitlab"
+      ],
+      "env_keys": [
+        "GITLAB_API_URL",
+        "GITLAB_PERSONAL_ACCESS_TOKEN"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "match_name": "GitLab"
+      }
+    },
+    "google-maps": {
+      "source": "@modelcontextprotocol/server-google-maps",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-google-maps"
+      ],
+      "env_keys": [
+        "GOOGLE_MAPS_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "kubernetes": {
+      "source": "mcp-server-kubernetes",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-server-kubernetes"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "memory": {
+      "source": "@modelcontextprotocol/server-memory",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "low",
+        "verified": true,
+        "match_name": "Memory"
+      }
+    },
+    "notion": {
+      "source": "@notionhq/notion-mcp-server",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@notionhq/notion-mcp-server"
+      ],
+      "env_keys": [
+        "NOTION_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Notion",
+        "type": "vendor",
+        "risk_level": "medium",
+        "verified": true,
+        "match_name": "Notion"
+      }
+    },
+    "obsidian": {
+      "source": "obsidian-mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "obsidian-mcp",
+        "/vault"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "playwright": {
+      "source": "@playwright/mcp@latest",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "postgres": {
+      "source": "@modelcontextprotocol/server-postgres",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "postgresql://localhost/mydb"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "database-access",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "critical",
+        "verified": true,
+        "match_name": "PostgreSQL"
+      }
+    },
+    "puppeteer": {
+      "source": "@modelcontextprotocol/server-puppeteer",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-puppeteer"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "critical",
+        "verified": true,
+        "match_name": "Puppeteer"
+      }
+    },
+    "redis": {
+      "source": "@modelcontextprotocol/server-redis",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-redis",
+        "redis://localhost:6379"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "database-access",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "sentry": {
+      "source": "@modelcontextprotocol/server-sentry",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sentry"
+      ],
+      "env_keys": [
+        "SENTRY_AUTH_TOKEN"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Sentry",
+        "type": "vendor",
+        "risk_level": "low",
+        "verified": true,
+        "match_name": "Sentry"
+      }
+    },
+    "sequential-thinking": {
+      "source": "@modelcontextprotocol/server-sequential-thinking",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "shell-exec": {
+      "source": "mcp-shell-server",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-shell-server"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "shell-access",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "slack": {
+      "source": "@modelcontextprotocol/server-slack",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-slack"
+      ],
+      "env_keys": [
+        "SLACK_BOT_TOKEN",
+        "SLACK_TEAM_ID"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "medium",
+        "verified": true,
+        "match_name": "Slack"
+      }
+    },
+    "sqlite": {
+      "source": "mcp-server-sqlite",
+      "command": "uvx",
+      "args": [
+        "mcp-server-sqlite",
+        "--db-path",
+        "/data/app.db"
+      ],
+      "env_keys": [],
+      "server_type": "python",
+      "risk_flags": [
+        "filesystem-access",
+        "database-access"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "match_name": "SQLite"
+      }
+    },
+    "sqlite-python-custom": {
+      "source": "/opt/custom/db_server.py",
+      "command": "python",
+      "args": [
+        "/opt/custom/db_server.py",
+        "--dsn",
+        "sqlite:////data/local.db"
+      ],
+      "env_keys": [],
+      "server_type": "python",
+      "risk_flags": [
+        "database-access"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Model Context Protocol",
+        "type": "official",
+        "risk_level": "high",
+        "verified": true,
+        "match_name": "SQLite"
+      }
+    },
+    "stripe": {
+      "source": "@stripe/mcp",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@stripe/mcp",
+        "--tools=all"
+      ],
+      "env_keys": [
+        "STRIPE_SECRET_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": true,
+        "provider": "Stripe",
+        "type": "vendor",
+        "risk_level": "critical",
+        "verified": true,
+        "match_name": "Stripe"
+      }
+    },
+    "supabase": {
+      "source": "@supabase/mcp-server-supabase@latest",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase@latest",
+        "--access-token",
+        "${SUPABASE_ACCESS_TOKEN}"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "tavily": {
+      "source": "tavily-mcp@latest",
+      "command": "npx",
+      "args": [
+        "-y",
+        "tavily-mcp@latest"
+      ],
+      "env_keys": [
+        "TAVILY_API_KEY"
+      ],
+      "server_type": "npm",
+      "risk_flags": [
+        "secrets-in-env",
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "time": {
+      "source": "mcp-server-time",
+      "command": "uvx",
+      "args": [
+        "mcp-server-time",
+        "--local-timezone",
+        "America/Vancouver"
+      ],
+      "env_keys": [],
+      "server_type": "python",
+      "risk_flags": [],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    },
+    "youtube-transcript": {
+      "source": "@kimtaeyoon83/mcp-server-youtube-transcript",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@kimtaeyoon83/mcp-server-youtube-transcript"
+      ],
+      "env_keys": [],
+      "server_type": "npm",
+      "risk_flags": [
+        "unverified-source"
+      ],
+      "registry": {
+        "is_known": false,
+        "provider": "Unknown",
+        "type": "unknown",
+        "risk_level": "unknown",
+        "verified": false,
+        "match_name": null
+      }
+    }
+  },
+  "source_scan": {
+    "scanned_dir": "config/external_catalog",
+    "findings": [],
+    "note": "Empty by design: the catalog is config-only; the real server source lives in remote npm/PyPI packages that are never fetched here. mcp-audit's source-scan only reads source it has locally."
+  },
+  "policy_profiles": {
+    "strict": {
+      "policy_file": "strict.yaml",
+      "summary": {
+        "VIOLATION": 39
+      },
+      "results": {
+        "atlassian": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "aws-kb-retrieval": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "blender": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "brave-search": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "cloudflare": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "context7": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "docker-mcp": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "elasticsearch": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "everart": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "everything": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "exa": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "fetch": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "figma": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "filesystem": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Has denied capability: filesystem-write",
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "firecrawl": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "gdrive": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "git": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "github": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "gitlab": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "google-maps": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "kubernetes": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "memory": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "notion": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "obsidian": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "playwright": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "postgres": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "puppeteer": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "redis": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "sentry": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "sequential-thinking": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "shell-exec": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Has denied capability: shell-access",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "slack": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "sqlite": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Has denied capability: filesystem-write",
+            "Source not from verified publisher"
+          ]
+        },
+        "sqlite-python-custom": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "stripe": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "supabase": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "tavily": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Requires review: secrets-in-env",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        },
+        "time": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "youtube-transcript": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher",
+            "Exceeds max risk level: medium"
+          ]
+        }
+      }
+    },
+    "enterprise": {
+      "policy_file": "enterprise.yaml",
+      "summary": {
+        "VIOLATION": 23,
+        "WARNING": 16
+      },
+      "results": {
+        "atlassian": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "aws-kb-retrieval": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "blender": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "brave-search": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "cloudflare": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "context7": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "docker-mcp": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "elasticsearch": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "everart": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "everything": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "exa": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "fetch": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "figma": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "filesystem": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: filesystem-access",
+            "Requires review: unverified-source"
+          ]
+        },
+        "firecrawl": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "gdrive": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "git": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "github": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "gitlab": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "google-maps": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "kubernetes": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "memory": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "notion": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "obsidian": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "playwright": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "postgres": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: database-access",
+            "Requires review: unverified-source"
+          ]
+        },
+        "puppeteer": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "redis": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: database-access",
+            "Requires review: unverified-source"
+          ]
+        },
+        "sentry": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "sequential-thinking": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "shell-exec": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Has denied capability: shell-access",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "slack": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source"
+          ]
+        },
+        "sqlite": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: database-access",
+            "Requires review: filesystem-access",
+            "Source not from verified publisher"
+          ]
+        },
+        "sqlite-python-custom": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: database-access",
+            "Source not from verified publisher"
+          ]
+        },
+        "stripe": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "supabase": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "tavily": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: secrets-in-env",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        },
+        "time": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Source not from verified publisher"
+          ]
+        },
+        "youtube-transcript": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Source not in allowed list",
+            "Requires review: unverified-source",
+            "Source not from verified publisher"
+          ]
+        }
+      }
+    },
+    "permissive": {
+      "policy_file": "permissive.yaml",
+      "summary": {
+        "WARNING": 31,
+        "COMPLIANT": 7,
+        "VIOLATION": 1
+      },
+      "results": {
+        "atlassian": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "aws-kb-retrieval": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "blender": {
+          "status": "COMPLIANT",
+          "reasons": [
+            "Passes all policy checks"
+          ]
+        },
+        "brave-search": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "cloudflare": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "context7": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "docker-mcp": {
+          "status": "COMPLIANT",
+          "reasons": [
+            "Passes all policy checks"
+          ]
+        },
+        "elasticsearch": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "everart": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "everything": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "exa": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "fetch": {
+          "status": "COMPLIANT",
+          "reasons": [
+            "Passes all policy checks"
+          ]
+        },
+        "figma": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "filesystem": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "firecrawl": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "gdrive": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "git": {
+          "status": "COMPLIANT",
+          "reasons": [
+            "Passes all policy checks"
+          ]
+        },
+        "github": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "gitlab": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "google-maps": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "kubernetes": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "memory": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "notion": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "obsidian": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "playwright": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "postgres": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "puppeteer": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "redis": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "sentry": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "sequential-thinking": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "shell-exec": {
+          "status": "VIOLATION",
+          "reasons": [
+            "Has denied capability: shell-access",
+            "Requires review: unverified-source"
+          ]
+        },
+        "slack": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "sqlite": {
+          "status": "COMPLIANT",
+          "reasons": [
+            "Passes all policy checks"
+          ]
+        },
+        "sqlite-python-custom": {
+          "status": "COMPLIANT",
+          "reasons": [
+            "Passes all policy checks"
+          ]
+        },
+        "stripe": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "supabase": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "tavily": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        },
+        "time": {
+          "status": "COMPLIANT",
+          "reasons": [
+            "Passes all policy checks"
+          ]
+        },
+        "youtube-transcript": {
+          "status": "WARNING",
+          "reasons": [
+            "Requires review: unverified-source"
+          ]
+        }
+      }
+    }
+  },
+  "findings": [
+    {
+      "flag": "shell-access",
+      "severity": "critical",
+      "affected_mcps": [
+        "shell-exec"
+      ],
+      "explanation": "This MCP can execute shell commands on the host system. An attacker exploiting prompt injection could run arbitrary commands.",
+      "remediation": "Remove shell access MCP unless absolutely required. If needed, restrict to specific allowed commands using a wrapper.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "secrets-in-env",
+      "severity": "high",
+      "affected_mcps": [
+        "aws-kb-retrieval",
+        "brave-search",
+        "elasticsearch",
+        "everart",
+        "exa",
+        "figma",
+        "firecrawl",
+        "github",
+        "gitlab",
+        "google-maps",
+        "notion",
+        "sentry",
+        "slack",
+        "stripe",
+        "tavily"
+      ],
+      "explanation": "Environment variables in config appear to contain sensitive credentials.",
+      "remediation": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible.",
+      "owasp_llm": [
+        {
+          "id": "LLM02",
+          "name": "Sensitive Information Disclosure"
+        },
+        {
+          "id": "LLM07",
+          "name": "System Prompt Leakage"
+        }
+      ]
+    },
+    {
+      "flag": "filesystem-access",
+      "severity": "high",
+      "affected_mcps": [
+        "filesystem",
+        "sqlite"
+      ],
+      "explanation": "This MCP can read and/or write files on the host system. Could leak sensitive files or modify system configuration.",
+      "remediation": "Restrict to specific directories. Use read-only mode if writes are not required. Never allow access to home directory or system paths.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "database-access",
+      "severity": "high",
+      "affected_mcps": [
+        "postgres",
+        "redis",
+        "sqlite",
+        "sqlite-python-custom"
+      ],
+      "explanation": "This MCP can query or modify database contents. Could leak sensitive data or corrupt records.",
+      "remediation": "Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "network-access",
+      "severity": "medium",
+      "affected_mcps": [
+        "atlassian",
+        "fetch"
+      ],
+      "explanation": "This MCP can make outbound network requests. Could be used for SSRF attacks or data exfiltration.",
+      "remediation": "Restrict to specific allowed domains/IPs. Monitor outbound traffic for anomalies.",
+      "owasp_llm": [
+        {
+          "id": "LLM06",
+          "name": "Excessive Agency"
+        }
+      ]
+    },
+    {
+      "flag": "unverified-source",
+      "severity": "medium",
+      "affected_mcps": [
+        "atlassian",
+        "aws-kb-retrieval",
+        "brave-search",
+        "cloudflare",
+        "context7",
+        "elasticsearch",
+        "everart",
+        "everything",
+        "exa",
+        "figma",
+        "filesystem",
+        "firecrawl",
+        "gdrive",
+        "github",
+        "gitlab",
+        "google-maps",
+        "kubernetes",
+        "memory",
+        "notion",
+        "obsidian",
+        "playwright",
+        "postgres",
+        "puppeteer",
+        "redis",
+        "sentry",
+        "sequential-thinking",
+        "shell-exec",
+        "slack",
+        "stripe",
+        "supabase",
+        "tavily",
+        "youtube-transcript"
+      ],
+      "explanation": "This MCP is not from a known/verified publisher. Its behavior and security posture are unknown.",
+      "remediation": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review.",
+      "owasp_llm": [
+        {
+          "id": "LLM03",
+          "name": "Supply Chain Vulnerabilities"
+        }
+      ]
+    }
+  ],
+  "exports": {
+    "report.md": "samples/external_mcp_audit/report.md",
+    "findings.csv": "samples/external_mcp_audit/findings.csv",
+    "report.sarif.json": "samples/external_mcp_audit/report.sarif.json",
+    "aibom.cdx.json": "samples/external_mcp_audit/aibom.cdx.json",
+    "table.txt": "samples/external_mcp_audit/table.txt"
+  }
+}

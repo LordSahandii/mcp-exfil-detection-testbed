@@ -1,0 +1,1938 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "mcp-audit",
+          "informationUri": "https://github.com/apisec-inc/mcp-audit",
+          "version": "1.0.0",
+          "organization": "APIsec",
+          "shortDescription": {
+            "text": "Security audit for Model Context Protocol (MCP) configurations"
+          },
+          "fullDescription": {
+            "text": "MCP Audit scans AI development tools (Claude Desktop, Cursor, VS Code) for security risks including exposed secrets, API endpoints, and excessive agency."
+          },
+          "rules": [
+            {
+              "id": "mcp-audit/network-access",
+              "name": "Network Access",
+              "shortDescription": {
+                "text": "network-access"
+              },
+              "fullDescription": {
+                "text": "This MCP can make outbound network requests. Could be used for SSRF attacks or data exfiltration."
+              },
+              "help": {
+                "text": "Restrict to specific allowed domains/IPs. Monitor outbound traffic for anomalies.",
+                "markdown": "**Remediation:** Restrict to specific allowed domains/IPs. Monitor outbound traffic for anomalies."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "external/owasp-llm/llm06",
+                  "mcp",
+                  "ai-security",
+                  "OWASP-LLM-LLM06",
+                  "security"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "mcp-audit/unverified-source",
+              "name": "Unverified Source",
+              "shortDescription": {
+                "text": "unverified-source"
+              },
+              "fullDescription": {
+                "text": "This MCP is not from a known/verified publisher. Its behavior and security posture are unknown."
+              },
+              "help": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review.",
+                "markdown": "**Remediation:** Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "OWASP-LLM-LLM03",
+                  "external/owasp-llm/llm03",
+                  "mcp",
+                  "ai-security",
+                  "security"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "mcp-audit/secrets-in-env",
+              "name": "Secrets In Env",
+              "shortDescription": {
+                "text": "secrets-in-env"
+              },
+              "fullDescription": {
+                "text": "Environment variables in config appear to contain sensitive credentials."
+              },
+              "help": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible.",
+                "markdown": "**Remediation:** Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "OWASP-LLM-LLM02",
+                  "OWASP-LLM-LLM07",
+                  "secrets",
+                  "external/owasp-llm/llm07",
+                  "credential-exposure",
+                  "mcp",
+                  "ai-security",
+                  "external/owasp-llm/llm02",
+                  "security"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "mcp-audit/filesystem-access",
+              "name": "Filesystem Access",
+              "shortDescription": {
+                "text": "filesystem-access"
+              },
+              "fullDescription": {
+                "text": "This MCP can read and/or write files on the host system. Could leak sensitive files or modify system configuration."
+              },
+              "help": {
+                "text": "Restrict to specific directories. Use read-only mode if writes are not required. Never allow access to home directory or system paths.",
+                "markdown": "**Remediation:** Restrict to specific directories. Use read-only mode if writes are not required. Never allow access to home directory or system paths."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "filesystem-access",
+                  "mcp",
+                  "ai-security",
+                  "OWASP-LLM-LLM06",
+                  "external/owasp-llm/llm06",
+                  "security"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "mcp-audit/database-access",
+              "name": "Database Access",
+              "shortDescription": {
+                "text": "database-access"
+              },
+              "fullDescription": {
+                "text": "This MCP can query or modify database contents. Could leak sensitive data or corrupt records."
+              },
+              "help": {
+                "text": "Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials.",
+                "markdown": "**Remediation:** Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "mcp",
+                  "ai-security",
+                  "OWASP-LLM-LLM06",
+                  "external/owasp-llm/llm06",
+                  "database-access",
+                  "security"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "mcp-audit/shell-access",
+              "name": "Shell Access",
+              "shortDescription": {
+                "text": "shell-access"
+              },
+              "fullDescription": {
+                "text": "This MCP can execute shell commands on the host system. An attacker exploiting prompt injection could run arbitrary commands."
+              },
+              "help": {
+                "text": "Remove shell access MCP unless absolutely required. If needed, restrict to specific allowed commands using a wrapper.",
+                "markdown": "**Remediation:** Remove shell access MCP unless absolutely required. If needed, restrict to specific allowed commands using a wrapper."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "code-execution",
+                  "mcp",
+                  "shell-access",
+                  "ai-security",
+                  "OWASP-LLM-LLM06",
+                  "external/owasp-llm/llm06",
+                  "security"
+                ],
+                "security-severity": "9.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "mcp-audit/network-access",
+          "level": "warning",
+          "message": {
+            "text": "network-access: This MCP can make outbound network requests. Could be used for SSRF attacks or data exfiltration. in MCP 'atlassian'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "atlassian",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/atlassian"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Restrict to specific allowed domains/IPs. Monitor outbound traffic for anomalies."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'atlassian'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "atlassian",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/atlassian"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'aws-kb-retrieval'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "aws-kb-retrieval",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/aws-kb-retrieval"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'aws-kb-retrieval'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "aws-kb-retrieval",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/aws-kb-retrieval"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'brave-search'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "brave-search",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/brave-search"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'brave-search'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "brave-search",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/brave-search"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'cloudflare'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "cloudflare",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/cloudflare"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'context7'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "context7",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/context7"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'elasticsearch'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "elasticsearch",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/elasticsearch"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'elasticsearch'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "elasticsearch",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/elasticsearch"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'everart'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "everart",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/everart"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'everart'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "everart",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/everart"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'everything'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "everything",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/everything"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'exa'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exa",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/exa"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'exa'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "exa",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/exa"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/network-access",
+          "level": "warning",
+          "message": {
+            "text": "network-access: This MCP can make outbound network requests. Could be used for SSRF attacks or data exfiltration. in MCP 'fetch'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "fetch",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/fetch"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Restrict to specific allowed domains/IPs. Monitor outbound traffic for anomalies."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'figma'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "figma",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/figma"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'figma'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "figma",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/figma"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/filesystem-access",
+          "level": "error",
+          "message": {
+            "text": "filesystem-access: This MCP can read and/or write files on the host system. Could leak sensitive files or modify system configuration. in MCP 'filesystem'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "filesystem",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/filesystem"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Restrict to specific directories. Use read-only mode if writes are not required. Never allow access to home directory or system paths."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'filesystem'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "filesystem",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/filesystem"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'firecrawl'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "firecrawl",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/firecrawl"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'firecrawl'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "firecrawl",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/firecrawl"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'gdrive'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "gdrive",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/gdrive"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'github'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "github",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/github"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'github'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "github",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/github"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'gitlab'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "gitlab",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/gitlab"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'gitlab'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "gitlab",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/gitlab"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'google-maps'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "google-maps",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/google-maps"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'google-maps'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "google-maps",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/google-maps"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'kubernetes'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "kubernetes",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/kubernetes"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'memory'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "memory",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/memory"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'notion'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "notion",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/notion"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'notion'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "notion",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/notion"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'obsidian'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "obsidian",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/obsidian"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'playwright'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "playwright",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/playwright"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/database-access",
+          "level": "error",
+          "message": {
+            "text": "database-access: This MCP can query or modify database contents. Could leak sensitive data or corrupt records. in MCP 'postgres'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "postgres",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/postgres"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'postgres'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "postgres",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/postgres"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'puppeteer'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "puppeteer",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/puppeteer"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/database-access",
+          "level": "error",
+          "message": {
+            "text": "database-access: This MCP can query or modify database contents. Could leak sensitive data or corrupt records. in MCP 'redis'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "redis",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/redis"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'redis'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "redis",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/redis"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'sentry'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sentry",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/sentry"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'sentry'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sentry",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/sentry"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'sequential-thinking'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sequential-thinking",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/sequential-thinking"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/shell-access",
+          "level": "error",
+          "message": {
+            "text": "shell-access: This MCP can execute shell commands on the host system. An attacker exploiting prompt injection could run arbitrary commands. in MCP 'shell-exec'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "shell-exec",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/shell-exec"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Remove shell access MCP unless absolutely required. If needed, restrict to specific allowed commands using a wrapper."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'shell-exec'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "shell-exec",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/shell-exec"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'slack'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "slack",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/slack"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'slack'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "slack",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/slack"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/filesystem-access",
+          "level": "error",
+          "message": {
+            "text": "filesystem-access: This MCP can read and/or write files on the host system. Could leak sensitive files or modify system configuration. in MCP 'sqlite'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sqlite",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/sqlite"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Restrict to specific directories. Use read-only mode if writes are not required. Never allow access to home directory or system paths."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/database-access",
+          "level": "error",
+          "message": {
+            "text": "database-access: This MCP can query or modify database contents. Could leak sensitive data or corrupt records. in MCP 'sqlite'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sqlite",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/sqlite"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/database-access",
+          "level": "error",
+          "message": {
+            "text": "database-access: This MCP can query or modify database contents. Could leak sensitive data or corrupt records. in MCP 'sqlite-python-custom'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "sqlite-python-custom",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/sqlite-python-custom"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Use read-only database credentials. Restrict to specific tables/schemas. Never use admin credentials."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'stripe'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "stripe",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/stripe"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'stripe'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "stripe",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/stripe"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'supabase'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "supabase",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/supabase"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/secrets-in-env",
+          "level": "error",
+          "message": {
+            "text": "secrets-in-env: Environment variables in config appear to contain sensitive credentials. in MCP 'tavily'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "tavily",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/tavily"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Rotate credentials if exposed. Use a secrets manager instead of plain environment variables where possible."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'tavily'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "tavily",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/tavily"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "mcp-audit/unverified-source",
+          "level": "warning",
+          "message": {
+            "text": "unverified-source: This MCP is not from a known/verified publisher. Its behavior and security posture are unknown. in MCP 'youtube-transcript'"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "F:\\project0\\MCP-Project\\config\\external_catalog\\mcp.json",
+                  "uriBaseId": "%SRCROOT%"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "name": "youtube-transcript",
+                  "kind": "mcp",
+                  "fullyQualifiedName": "Project (external_catalog)/youtube-transcript"
+                }
+              ]
+            }
+          ],
+          "fixes": [
+            {
+              "description": {
+                "text": "Review the MCP source code before use. Prefer official or verified MCPs when available. If custom, ensure security review."
+              }
+            }
+          ]
+        }
+      ],
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "endTimeUtc": "2026-12-02T20:57:10.119550Z"
+        }
+      ]
+    }
+  ]
+}

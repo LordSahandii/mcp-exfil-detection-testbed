@@ -1,0 +1,1386 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:cb11989f-1c87-4cd0-bc8f-a9078346bea4",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-02T20:57:10.159284Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "mcp-audit",
+          "publisher": "APIsec",
+          "version": "1.0.0",
+          "description": "MCP configuration security audit tool",
+          "externalReferences": [
+            {
+              "type": "website",
+              "url": "https://github.com/apisec-inc/mcp-audit"
+            }
+          ]
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "mcp-environment",
+      "description": "MCP-enabled AI development environment"
+    }
+  },
+  "components": [
+    {
+      "type": "application",
+      "bom-ref": "mcp:atlassian",
+      "name": "atlassian",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "mcp-remote"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "network-access,unverified-source"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://mcp.atlassian.com/v1/sse",
+          "comment": "SSE Endpoint"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:aws-kb-retrieval",
+      "name": "aws-kb-retrieval",
+      "supplier": {
+        "name": "Amazon"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-aws-kb-retrieval"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "critical"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "s3-access,lambda-invoke,dynamodb-access"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:blender",
+      "name": "blender",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (python)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "blender-mcp"
+        },
+        {
+          "name": "server_type",
+          "value": "python"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:brave-search",
+      "name": "brave-search",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-brave-search"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "low"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "web-search"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:cloudflare",
+      "name": "cloudflare",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@cloudflare/mcp-server-cloudflare"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:context7",
+      "name": "context7",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@upstash/context7-mcp@latest"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:docker-mcp",
+      "name": "docker-mcp",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (python)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "docker-mcp"
+        },
+        {
+          "name": "server_type",
+          "value": "python"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:elasticsearch",
+      "name": "elasticsearch",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@elastic/mcp-server-elasticsearch"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://****:9200",
+          "comment": "HTTP API Endpoint"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:everart",
+      "name": "everart",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-everart"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:everything",
+      "name": "everything",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-everything"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:exa",
+      "name": "exa",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "exa-mcp-server"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:fetch",
+      "name": "fetch",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (python)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "mcp-server-fetch"
+        },
+        {
+          "name": "server_type",
+          "value": "python"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "medium"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "network-access"
+        },
+        {
+          "name": "capabilities",
+          "value": "http-request,web-scrape"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:figma",
+      "name": "figma",
+      "supplier": {
+        "name": "Figma"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "figma-developer-mcp"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "low"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "file-read,component-read,comment-read"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:filesystem",
+      "name": "filesystem",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-filesystem"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "high"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "filesystem-access,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "file-read,file-write,directory-list"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:firecrawl",
+      "name": "firecrawl",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "firecrawl-mcp"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:gdrive",
+      "name": "gdrive",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-gdrive"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:git",
+      "name": "git",
+      "supplier": {
+        "name": "Anthropic"
+      },
+      "description": "Model Context Protocol server (python)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "mcp-server-git"
+        },
+        {
+          "name": "server_type",
+          "value": "python"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "high"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "capabilities",
+          "value": "repo-read,repo-write,issue-read,issue-write,pr-read,pr-write"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:github",
+      "name": "github",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-github"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "high"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "repo-read,repo-write,issue-manage,pr-manage"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:gitlab",
+      "name": "gitlab",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-gitlab"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "high"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "repo-read,repo-write,issue-manage,mr-manage"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "https://gitlab.com/api/v4",
+          "comment": "HTTP API Endpoint"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:google-maps",
+      "name": "google-maps",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-google-maps"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:kubernetes",
+      "name": "kubernetes",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "mcp-server-kubernetes"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:memory",
+      "name": "memory",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-memory"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "low"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "knowledge-store,knowledge-retrieve"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:notion",
+      "name": "notion",
+      "supplier": {
+        "name": "Notion"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@notionhq/notion-mcp-server"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "medium"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "page-read,page-write,database-query"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:obsidian",
+      "name": "obsidian",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "obsidian-mcp"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:playwright",
+      "name": "playwright",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@playwright/mcp@latest"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:postgres",
+      "name": "postgres",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-postgres"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "critical"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "database-access,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "database-read,database-write,query-execute"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "postgresql://localhost/mydb",
+          "comment": "PostgreSQL Database"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:puppeteer",
+      "name": "puppeteer",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-puppeteer"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "critical"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "browser-control,screenshot,navigation,form-fill"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:redis",
+      "name": "redis",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-redis"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "database-access,unverified-source"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "redis://****:6379",
+          "comment": "Redis Cache"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:sentry",
+      "name": "sentry",
+      "supplier": {
+        "name": "Sentry"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-sentry"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "low"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "error-read,project-read,issue-manage"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:sequential-thinking",
+      "name": "sequential-thinking",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-sequential-thinking"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:shell-exec",
+      "name": "shell-exec",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "mcp-shell-server"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "shell-access,unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:slack",
+      "name": "slack",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@modelcontextprotocol/server-slack"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "medium"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "message-read,message-write,channel-list,user-list"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:sqlite",
+      "name": "sqlite",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (python)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "mcp-server-sqlite"
+        },
+        {
+          "name": "server_type",
+          "value": "python"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "high"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "filesystem-access,database-access"
+        },
+        {
+          "name": "capabilities",
+          "value": "database-read,database-write,query-execute"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:sqlite-python-custom",
+      "name": "sqlite-python-custom",
+      "supplier": {
+        "name": "Model Context Protocol"
+      },
+      "description": "Model Context Protocol server (python)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "/opt/custom/db_server.py"
+        },
+        {
+          "name": "server_type",
+          "value": "python"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "high"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "database-access"
+        },
+        {
+          "name": "capabilities",
+          "value": "database-read,database-write,query-execute"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "other",
+          "url": "sqlite:////data/local.db",
+          "comment": "SQLite Database"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:stripe",
+      "name": "stripe",
+      "supplier": {
+        "name": "Stripe"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@stripe/mcp"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "registry_known",
+          "value": "true"
+        },
+        {
+          "name": "registry_risk",
+          "value": "critical"
+        },
+        {
+          "name": "verified",
+          "value": "true"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        },
+        {
+          "name": "capabilities",
+          "value": "payment-read,customer-read,invoice-read"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:supabase",
+      "name": "supabase",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@supabase/mcp-server-supabase@latest"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:tavily",
+      "name": "tavily",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "tavily-mcp@latest"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "secrets-in-env,unverified-source"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:time",
+      "name": "time",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (python)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "mcp-server-time"
+        },
+        {
+          "name": "server_type",
+          "value": "python"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "mcp:youtube-transcript",
+      "name": "youtube-transcript",
+      "supplier": {
+        "name": "Unknown"
+      },
+      "description": "Model Context Protocol server (npm)",
+      "properties": [
+        {
+          "name": "source",
+          "value": "@kimtaeyoon83/mcp-server-youtube-transcript"
+        },
+        {
+          "name": "server_type",
+          "value": "npm"
+        },
+        {
+          "name": "found_in",
+          "value": "Project (external_catalog)"
+        },
+        {
+          "name": "risk_flags",
+          "value": "unverified-source"
+        }
+      ]
+    }
+  ],
+  "dependencies": []
+}
