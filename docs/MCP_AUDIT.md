@@ -6,7 +6,8 @@ Sahand). Start here, then drop into [`E3_MCP_AUDIT.md`](E3_MCP_AUDIT.md) or
 
 - **Tool:** [APIsec mcp-audit](https://github.com/apisec-inc/mcp-audit) v1.1.0,
   commit `6ae4e1ff58f3a75ca356fd173112770d217f59a3`.
-- **One consolidated write-up:** [`samples/mcp_audit_report.pdf`](../samples/mcp_audit_report.pdf) (7 pages).
+- **One consolidated write-up:** [`samples/mcp_audit_report.pdf`](../samples/mcp_audit_report.pdf) (9 pages;
+  builder [`analysis/build_mcp_audit_report.py`](../analysis/build_mcp_audit_report.py)).
 
 ---
 
@@ -181,7 +182,7 @@ report [`samples/cve_runtime_report.pdf`](../samples/cve_runtime_report.pdf).
 
 | What | Where |
 |---|---|
-| Umbrella report (7 pp) | `samples/mcp_audit_report.pdf` |
+| Umbrella report (9 pp) | `samples/mcp_audit_report.pdf` (builder `analysis/build_mcp_audit_report.py`) |
 | E6 static raw / report | `samples/e6_mcp_audit.json` · `samples/e6_mcp_audit.pdf` |
 | E3 static raw (lab + CVE) | `samples/e3_mcp_audit.json` |
 | External-catalog static raw (39 servers) | `samples/external_mcp_audit.json` · `samples/external_mcp_audit/` |
