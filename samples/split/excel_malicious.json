@@ -2,7 +2,7 @@
   "about": {
     "experiment": "Excel MCP CVE-2026-85661 path traversal",
     "label": "malicious",
-    "generated_utc": "2026-11-24T04:55:37Z",
+    "generated_utc": "2026-12-02T21:59:41Z",
     "source": "samples/excel_cve_sessions.json",
     "sessions": 24,
     "cve": "CVE-2026-85661",
